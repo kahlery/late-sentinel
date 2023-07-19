@@ -1,0 +1,22 @@
+fileFormatVersion: 2
+guid: 68bde62eaa161624aba4eba5ace18a3d
+TrueTypeFontImporter:
+  externalObjects: {}
+  serializedVersion: 4
+  fontSize: 16
+  forceTextureCase: -2
+  characterSpacing: 0
+  characterPadding: 1
+  includeFontData: 1
+  fontNames:
+  - Proto Mono
+  fallbackFontReferences:
+  - {fileID: 12800000, guid: 4397193217e6524439eb70a60e0ea876, type: 3}
+  customCharacters: 
+  fontRenderingMode: 0
+  ascentCalculationMode: 1
+  useLegacyBoundsCalculation: 0
+  shouldRoundAdvanceValue: 1
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

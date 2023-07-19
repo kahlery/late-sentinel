@@ -4,5 +4,14 @@
 EditorBuildSettings:
   m_ObjectHideFlags: 0
   serializedVersion: 2
-  m_Scenes: []
+  m_Scenes:
+  - enabled: 1
+    path: Assets/Scenes/MainMenuScene.unity
+    guid: 041f88dfa049d4042b92465a0024c58e
+  - enabled: 1
+    path: Assets/Scenes/StandModeScene.unity
+    guid: 7ba694eefb4ea3749a1ce1130977b992
+  - enabled: 1
+    path: Assets/Scenes/QuickMatchScene.unity
+    guid: 9fc0d4010bbf28b4594072e72b8655ab
   m_configObjects: {}
