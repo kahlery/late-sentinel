@@ -53,5 +53,27 @@ public class PlayerController : MonoBehaviour
         {
             transform.rotation = Quaternion.Slerp(transform.rotation, Quaternion.LookRotation(_targetPosition - transform.position), 0.15F);
         }
+
+        // if player is moving, play the walk animation and set the target ring to the target position
+        if (transform.position != _targetPosition)
+        {
+            //GetComponent<Animator>().SetBool("isWalking", true);
+
+            // set the target ring position
+            TargetRing targetRing = FindObjectOfType<TargetRing>();
+
+            targetRing?.SetActive(true);
+            targetRing?.SetPosition(_targetPosition);
+
+        }
+        else
+        {
+            //GetComponent<Animator>().SetBool("isWalking", false);
+
+            // set the target ring position
+            TargetRing targetRing = FindObjectOfType<TargetRing>();
+
+            //targetRing?.SetActive(false);
+        }
     }
 }
