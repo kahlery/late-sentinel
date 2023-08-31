@@ -74,14 +74,11 @@ public class WaitingForOpponentDialog : MonoBehaviour
         _spawnPointPosition = _spawnPoint.transform.localPosition;
         _player = Connection.Instance.InstantiateAnObject("Prefabs/Player", _spawnPointPosition, _spawnPointRotation);
 
-        // set the player name
-        _player.name = "Player" + (Connection.Instance.IsHost() ? "0" : "1");
-
         // set active false to the waiting dialog
         waitingForOpponentDialogPanel.SetActive(false);
 
-        // set active false other player's camera
-        GameObject.Find("Camera" + (Connection.Instance.IsHost() ? "1" : "0")).SetActive(false);
+        // set sided properties
+        SetSidedProperties();
     }
 
     // This method is called when the client is connected to the Photon server and joined a room
@@ -91,8 +88,22 @@ public class WaitingForOpponentDialog : MonoBehaviour
 
         // Set room name text
         roomNameText.GetComponent<TMPro.TextMeshProUGUI>().text = "Room ID: " + Connection.Instance.GetRoomName();
-
-        // Debug purposes
-        StartGame();
     }
+
+    public static bool IsHost = false;
+    private void SetSidedProperties()
+    {
+        // find the player side
+        string side = Connection.Instance.IsHost() ? "0" : "1";
+
+        IsHost = Connection.Instance.IsHost();
+
+        // set the player name
+        _player.name = "Player" + side;
+
+        // set active false other player's camera
+        GameObject.Find("Camera" + (Connection.Instance.IsHost() ? "1" : "0")).SetActive(false);
+
+    }
+
 }
