@@ -48,6 +48,9 @@ public class PlayerController : MonoBehaviour
             else if (touch.phase == TouchPhase.Ended)
             {
                 _isTouching = false;
+
+                // stop the walk animation
+                GetComponent<Animator>().SetBool("isRunning", false);
             }
         }
     }
@@ -75,14 +78,20 @@ public class PlayerController : MonoBehaviour
             // translate with world point
             transform.Translate(movement, Space.World);
 
+            if (movement != Vector3.zero)
+            {
+                // play the walk animation
+                GetComponent<Animator>().SetBool("isRunning", true);
+            }
         }
     }
 
     private void RotateTowardsTheWayItsMoving()
     {
+        // rotate slowly towards the way its moving
         if (movement != Vector3.zero)
         {
-            transform.rotation = Quaternion.LookRotation(movement);
+            transform.rotation = Quaternion.Slerp(transform.rotation, Quaternion.LookRotation(movement), 0.15F);
         }
     }
 
