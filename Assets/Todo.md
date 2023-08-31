@@ -1,0 +1,15 @@
+- running animation
+- hp bars
+- close attack skill animation
+- close attack skill
+- post processing
+- turret head rotation to tagged opponent
+- cooldown for skills
+- path for minions
+- minions
+- mini turret skill
+- mini turret head rotation to tagged opponent
+- throw grenade skill
+- grenade explosion
+- grenade explosion animation
+- set a barrier skill
