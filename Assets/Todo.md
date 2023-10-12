@@ -1,4 +1,3 @@
-
 - hp bars
 - close attack skill animation
 - close attack skill
